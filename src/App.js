@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <Counter />
+  )
 }
 
-export default App;
+function Counter() {
+  const [count, setCount] = useState(1)
+  const [step, setStep] = useState(0)
+
+  const date = new Date();
+  date.setDate(date.getDate() + count);
+
+  return (
+    <>
+      <div>
+        <button onClick={() => setCount((dec) => dec - 1)} style={{ margin: "1rem" }}>-</button>
+        <span>Count: {count}</span>
+        <button onClick={() => setCount((inc) => inc + 1)} style={{ margin: "1rem" }}>+</button>
+
+        <button onClick={() => setStep((dec) => dec - 1)} style={{ margin: "1rem" }}>-</button>
+        <span>Step: {step}</span>
+        <button onClick={() => setStep((inc) => inc + 1)} style={{ margin: "1rem" }}>+</button>
+      </div>
+
+      <span>{count === 0 ? <DateR /> : count > 0 ? `${count} days from today, ` : `${count} days ago was`}</span>
+      <span>{date.toDateString()}</span>
+    </>
+  )
+}
+
+function DateR() {
+  return (
+    <>
+      <p style={{ fontWeight: "bold" }}> The current date today is </p>
+    </>
+  )
+}
