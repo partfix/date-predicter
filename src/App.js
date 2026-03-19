@@ -7,8 +7,9 @@ export default function App() {
 }
 
 function Counter() {
-  const [count, setCount] = useState(0)
   const [step, setStep] = useState(1)
+  const [count, setCount] = useState(0)
+
 
   const date = new Date();
   date.setDate(date.getDate() + count); // check google for documentation.
@@ -16,12 +17,12 @@ function Counter() {
   return (
     <>
       <div>
-        <button onClick={() => setCount((dec) => dec - 1)} style={{ margin: "1rem" }}>-</button>
-        <span>Count: {Math.abs(count)}</span>
-        <button onClick={() => setCount((inc) => inc + 1)} style={{ margin: "1rem" }}>+</button>
+        <button onClick={() => setCount((dec) => dec - step)} style={{ margin: "1rem" }}>-</button>
+        <span>Count: {count}</span>
+        <button onClick={() => setCount((inc) => inc + step)} style={{ margin: "1rem" }}>+</button>
 
         <button onClick={() => setStep((dec) => dec - 1)} style={{ margin: "1rem" }}>-</button>
-        <span>Step: {Math.abs(step)}</span>
+        <span>Step: {step}</span>
         <button onClick={() => setStep((inc) => inc + 1)} style={{ margin: "1rem" }}>+</button>
       </div>
 
