@@ -14,20 +14,31 @@ function Counter() {
   const date = new Date();
   date.setDate(date.getDate() + count); // check google for documentation.
 
+  function handleReset() {
+    setCount(0)
+    setStep(1)
+  }
+
   return (
     <>
       <div>
-        <button onClick={() => setCount((dec) => dec - step)} style={{ margin: "1rem" }}>-</button>
-        <span>Count: {count}</span>
-        <button onClick={() => setCount((inc) => inc + step)} style={{ margin: "1rem" }}>+</button>
-
-        <button onClick={() => setStep((dec) => dec - 1)} style={{ margin: "1rem" }}>-</button>
-        <span>Step: {step}</span>
-        <button onClick={() => setStep((inc) => inc + 1)} style={{ margin: "1rem" }}>+</button>
+        <input type="range" min='0' max='10' value={step} onChange={e => setStep(Number(e.target.value))} /><span>{step}</span><br />
       </div>
+      <div >
+        <button onClick={() => setCount(c => c - step)}> -</button>
+        <input className="separate" type="text" value={count} onChange={e => setCount(Number(e.target.value) + step)} />
+        <button onClick={() => setCount(c => c + step)}> +</button>
+      </div >
 
-      <span>{count === 0 ? <DateR /> : count > 0 ? `${count} days from today, ` : `${Math.abs(count)} days ago was`}</span>
+      <span className="condi tion">{count === 0 ? <DateR /> : count > 0 ? `${count} days from today ` : `${Math.abs(count)} days ago was `}</span >
       <span>{date.toDateString()}</span>
+
+      {
+        (count !== 0 || step !== 1) ? < div >
+          <button className="button" onClick={handleReset}>Reset</button>
+        </div > : null
+      }
+
     </>
   )
 }
